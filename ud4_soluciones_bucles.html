@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios JavaScript - Operaciones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .ejercicio {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .ejercicio:hover {
+            transform: translateY(-5px);
+        }
+        
+        .ejercicio h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        
+        input[type="number"], input[type="text"] {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            width: 120px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="number"]:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #5568d3;
+        }
+        
+        .resultado {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #333;
+            min-width: 100px;
+        }
+        
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Ejercicios de JavaScript</h1>
+        
+        
+        <!-- Ejercicio 5: Factorial con bucle -->
+        <div class="ejercicio">
+            <h3>1. Factorial de un número (usando bucle)</h3>
+            <div class="input-group">
+                <label>Número:</label>
+                <input type="number" id="factorial" placeholder="Ej: 5" min="0">
+                <button onclick="calcularFactorial()">Calcular</button>
+                <label>Factorial: <span class="resultado" id="resFactorial">0</span></label>
+            </div>
+            <div style="margin-top: 10px; color: #666; font-size: 14px;">
+                <span id="detalleFactorial"></span>
+            </div>
+        </div>
+
+        <!-- Ejercicio 6: Promedio con bucle -->
+        <div class="ejercicio">
+            <h3>2. Promedio de N números (usando bucle)</h3>
+            <div class="input-group">
+                <input type="number" id="prom1" placeholder="Número 1">
+                <input type="number" id="prom2" placeholder="Número 2">
+                <input type="number" id="prom3" placeholder="Número 3">
+                <input type="number" id="prom4" placeholder="Número 4">
+                <input type="number" id="prom5" placeholder="Número 5">
+                <button onclick="calcularPromedio()">Calcular</button>
+                <label>Promedio: <span class="resultado" id="resProm">0</span></label>
+            </div>
+        </div>
+
+        
+
+        <!-- Ejercicio 3: Suma de números pares con bucle -->
+        <div class="ejercicio">
+            <h3>3. Suma de números pares del 1 al N (usando bucle)</h3>
+            <div class="input-group">
+                <label>Hasta el número:</label>
+                <input type="number" id="limitePar" placeholder="Ej: 10">
+                <button onclick="sumarPares()">Calcular</button>
+                <label>Suma de pares: <span class="resultado" id="resPares">0</span></label>
+            </div>
+            <div style="margin-top: 10px; color: #666; font-size: 14px;">
+                <span id="detallePares"></span>
+            </div>
+        </div>
+
+        
+        <!-- Ejercicio 4: Tabla de multiplicar con bucle -->
+        <div class="ejercicio">
+            <h3>4. Generar tabla de multiplicar (usando bucle)</h3>
+            <div class="input-group">
+                <label>Número:</label>
+                <input type="number" id="tablaNum" placeholder="Ej: 5">
+                <button onclick="generarTabla()">Generar tabla</button>
+            </div>
+            <div id="resTabla" style="margin-top: 15px; font-family: monospace; line-height: 1.8; color: #333;"></div>
+        </div>
+    </div>
+
+    <script>
+        
+
+        // Ejercicio 5: Factorial (con bucle for)
+        function calcularFactorial() {
+            const input = document.getElementById('factorial').value;
+            
+            if (input === '') {
+                alert('Por favor, introduce un número');
+                document.getElementById('resFactorial').textContent = 'Falta dato';
+                return;
+            }
+            
+            const num = parseInt(input);
+            
+            if (num < 0) {
+                alert('El factorial no está definido para números negativos');
+                document.getElementById('resFactorial').textContent = 'Error';
+                return;
+            }
+            
+            if (num > 20) {
+                alert('Número demasiado grande. Usa un número menor a 20');
+                return;
+            }
+            
+            let factorial = 1;
+            let proceso = '';
+            
+            // Bucle FOR para calcular el factorial
+            for (let i = 1; i <= num; i++) {
+                factorial *= i;
+                proceso += i + (i < num ? ' × ' : '');
+            }
+            
+            document.getElementById('resFactorial').textContent = factorial.toLocaleString();
+            document.getElementById('detalleFactorial').textContent = num > 0 ? `${num}! = ${proceso} = ${factorial.toLocaleString()}` : '0! = 1';
+        }
+
+        // Ejercicio 6: Promedio (con bucle for)
+        function calcularPromedio() {
+            const inputs = [];
+            let suma = 0;
+            let contador = 0;
+            
+            // Bucle FOR para recorrer los 5 inputs
+            for (let i = 1; i <= 5; i++) {
+                const valor = document.getElementById('prom' + i).value;
+                if (valor !== '') {
+                    const num = parseFloat(valor);
+                    suma += num;
+                    contador++;
+                    inputs.push(num);
+                }
+            }
+            
+            if (contador === 0) {
+                alert('Por favor, introduce al menos un número');
+                document.getElementById('resProm').textContent = 'Faltan datos';
+                return;
+            }
+            
+            const promedio = suma / contador;
+            document.getElementById('resProm').textContent = `${promedio.toFixed(2)} (de ${contador} números)`;
+        }
+
+       
+        // Ejercicio 3: Suma de números pares (con bucle for)
+        function sumarPares() {
+            const input = document.getElementById('limitePar').value;
+            
+            if (input === '') {
+                alert('Por favor, introduce un número límite');
+                document.getElementById('resPares').textContent = 'Falta dato';
+                return;
+            }
+            
+            const limite = parseInt(input);
+            
+            if (limite < 1) {
+                alert('El número debe ser mayor a 0');
+                return;
+            }
+            
+            let suma = 0;
+            let pares = [];
+            
+            // Bucle FOR para sumar números pares
+            for (let i = 2; i <= limite; i += 2) {
+                suma += i;
+                pares.push(i);
+            }
+            
+            document.getElementById('resPares').textContent = suma;
+            document.getElementById('detallePares').textContent = pares.length > 0 
+                ? `Pares encontrados: ${pares.join(' + ')} = ${suma}` 
+                : 'No hay números pares en ese rango';
+        }
+
+       
+
+        // Ejercicio 4: Tabla de multiplicar (con bucle for)
+        function generarTabla() {
+            const input = document.getElementById('tablaNum').value;
+            
+            if (input === '') {
+                alert('Por favor, introduce un número');
+                document.getElementById('resTabla').innerHTML = '<span style="color: #999;">Falta el número</span>';
+                return;
+            }
+            
+            const num = parseInt(input);
+            let tablaHTML = '<div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">';
+            tablaHTML += `<strong style="color: #667eea; font-size: 18px;">Tabla del ${num}:</strong><br><br>`;
+            
+            // Bucle FOR para generar la tabla de multiplicar
+            for (let i = 1; i <= 10; i++) {
+                const resultado = num * i;
+                tablaHTML += `${num} × ${i} = <strong>${resultado}</strong><br>`;
+            }
+            
+            tablaHTML += '</div>';
+            document.getElementById('resTabla').innerHTML = tablaHTML;
+        }
+    </script>
+</body>
+</html>

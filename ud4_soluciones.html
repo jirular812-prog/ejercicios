@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios JavaScript - Operaciones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .ejercicio {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .ejercicio:hover {
+            transform: translateY(-5px);
+        }
+        
+        .ejercicio h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        
+        input[type="number"], input[type="text"] {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            width: 120px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="number"]:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #5568d3;
+        }
+        
+        .resultado {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #333;
+            min-width: 100px;
+        }
+        
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 10 Ejercicios de JavaScript</h1>
+        
+        <!-- Ejercicio 1: Suma -->
+        <div class="ejercicio">
+            <h3>1. Suma de dos números</h3>
+            <div class="input-group">
+                <input type="number" id="suma1" placeholder="Número 1">
+                <span>+</span>
+                <input type="number" id="suma2" placeholder="Número 2">
+                <button onclick="sumar()">Calcular</button>
+                <label>Resultado: <span class="resultado" id="resSuma">0</span></label>
+            </div>
+        </div>
+
+        <!-- Ejercicio 2: Resta -->
+        <div class="ejercicio">
+            <h3>2. Resta de dos números</h3>
+            <div class="input-group">
+                <input type="number" id="resta1" placeholder="Número 1">
+                <span>-</span>
+                <input type="number" id="resta2" placeholder="Número 2">
+                <button onclick="restar()">Calcular</button>
+                <label>Resultado: <span class="resultado" id="resResta">0</span></label>
+            </div>
+        </div>
+
+        <!-- Ejercicio 3: Multiplicación -->
+        <div class="ejercicio">
+            <h3>3. Multiplicación de dos números</h3>
+            <div class="input-group">
+                <input type="number" id="mult1" placeholder="Número 1">
+                <span>×</span>
+                <input type="number" id="mult2" placeholder="Número 2">
+                <button onclick="multiplicar()">Calcular</button>
+                <label>Resultado: <span class="resultado" id="resMult">0</span></label>
+            </div>
+        </div>
+
+        <!-- Ejercicio 4: División -->
+        <div class="ejercicio">
+            <h3>4. División de dos números</h3>
+            <div class="input-group">
+                <input type="number" id="div1" placeholder="Dividendo">
+                <span>÷</span>
+                <input type="number" id="div2" placeholder="Divisor">
+                <button onclick="dividir()">Calcular</button>
+                <label>Resultado: <span class="resultado" id="resDiv">0</span></label>
+            </div>
+        </div>
+
+        <!-- Ejercicio 5: Potencia -->
+        <div class="ejercicio">
+            <h3>5. Potencia (base elevada a exponente)</h3>
+            <div class="input-group">
+                <input type="number" id="base" placeholder="Base">
+                <span>^</span>
+                <input type="number" id="exp" placeholder="Exponente">
+                <button onclick="calcularPotencia()">Calcular</button>
+                <label>Resultado: <span class="resultado" id="resPot">0</span></label>
+            </div>
+        </div>
+
+        <!-- Ejercicio 6: Promedio -->
+        <div class="ejercicio">
+            <h3>6. Promedio de tres números</h3>
+            <div class="input-group">
+                <input type="number" id="prom1" placeholder="Número 1">
+                <input type="number" id="prom2" placeholder="Número 2">
+                <input type="number" id="prom3" placeholder="Número 3">
+                <button onclick="calcularPromedio()">Calcular</button>
+                <label>Promedio: <span class="resultado" id="resProm">0</span></label>
+            </div>
+        </div>
+
+        <!-- Ejercicio 7: Área del círculo -->
+        <div class="ejercicio">
+            <h3>7. Área del círculo (π × r²)</h3>
+            <div class="input-group">
+                <label>Radio:</label>
+                <input type="number" id="radio" placeholder="Radio" step="0.01">
+                <button onclick="calcularAreaCirculo()">Calcular</button>
+                <label>Área: <span class="resultado" id="resArea">0</span></label>
+            </div>
+        </div>
+
+        <!-- Ejercicio 8: Porcentaje -->
+        <div class="ejercicio">
+            <h3>8. Calcular porcentaje</h3>
+            <div class="input-group">
+                <input type="number" id="cantidad" placeholder="Cantidad">
+                <span>×</span>
+                <input type="number" id="porcentaje" placeholder="Porcentaje">
+                <span>%</span>
+                <button onclick="calcularPorcentaje()">Calcular</button>
+                <label>Resultado: <span class="resultado" id="resPorcentaje">0</span></label>
+            </div>
+        </div>
+
+        <!-- Ejercicio 9: Conversión de temperatura -->
+        <div class="ejercicio">
+            <h3>9. Convertir Celsius a Fahrenheit</h3>
+            <div class="input-group">
+                <label>Celsius:</label>
+                <input type="number" id="celsius" placeholder="°C" step="0.1">
+                <button onclick="convertirTemperatura()">Convertir</button>
+                <label>Fahrenheit: <span class="resultado" id="resFahr">0</span> °F</label>
+            </div>
+        </div>
+
+        <!-- Ejercicio 10: Operación combinada -->
+        <div class="ejercicio">
+            <h3>10. Operación combinada: (a + b) × c</h3>
+            <div class="input-group">
+                <span>(</span>
+                <input type="number" id="comb1" placeholder="a">
+                <span>+</span>
+                <input type="number" id="comb2" placeholder="b">
+                <span>) ×</span>
+                <input type="number" id="comb3" placeholder="c">
+                <button onclick="operacionCombinada()">Calcular</button>
+                <label>Resultado: <span class="resultado" id="resComb">0</span></label>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ejercicio 1: Suma
+        function sumar() {
+            const num1 = parseFloat(document.getElementById('suma1').value) || 0;
+            const num2 = parseFloat(document.getElementById('suma2').value) || 0;
+            const resultado = num1 + num2;
+            document.getElementById('resSuma').textContent = resultado;
+        }
+
+        // Ejercicio 2: Resta
+        function restar() {
+            const num1 = parseFloat(document.getElementById('resta1').value) || 0;
+            const num2 = parseFloat(document.getElementById('resta2').value) || 0;
+            const resultado = num1 - num2;
+            document.getElementById('resResta').textContent = resultado;
+        }
+
+        // Ejercicio 3: Multiplicación
+        function multiplicar() {
+            const num1 = parseFloat(document.getElementById('mult1').value) || 0;
+            const num2 = parseFloat(document.getElementById('mult2').value) || 0;
+            const resultado = num1 * num2;
+            document.getElementById('resMult').textContent = resultado;
+        }
+
+        // Ejercicio 4: División
+        function dividir() {
+            const num1 = parseFloat(document.getElementById('div1').value) || 0;
+            const num2 = parseFloat(document.getElementById('div2').value);
+            
+            if (num2 === 0 || isNaN(num2)) {
+                document.getElementById('resDiv').textContent = 'Error: División por cero';
+                return;
+            }
+            
+            const resultado = num1 / num2;
+            document.getElementById('resDiv').textContent = resultado.toFixed(2);
+        }
+
+        // Ejercicio 5: Potencia
+        function calcularPotencia() {
+            const base = parseFloat(document.getElementById('base').value) || 0;
+            const exp = parseFloat(document.getElementById('exp').value) || 0;
+            const resultado = Math.pow(base, exp);
+            document.getElementById('resPot').textContent = resultado;
+        }
+
+        // Ejercicio 6: Promedio
+        function calcularPromedio() {
+            const num1 = parseFloat(document.getElementById('prom1').value) || 0;
+            const num2 = parseFloat(document.getElementById('prom2').value) || 0;
+            const num3 = parseFloat(document.getElementById('prom3').value) || 0;
+            const promedio = (num1 + num2 + num3) / 3;
+            document.getElementById('resProm').textContent = promedio.toFixed(2);
+        }
+
+        // Ejercicio 7: Área del círculo
+        function calcularAreaCirculo() {
+            const radio = parseFloat(document.getElementById('radio').value) || 0;
+            const area = Math.PI * Math.pow(radio, 2);
+            document.getElementById('resArea').textContent = area.toFixed(2);
+        }
+
+        // Ejercicio 8: Porcentaje
+        function calcularPorcentaje() {
+            const cantidad = parseFloat(document.getElementById('cantidad').value) || 0;
+            const porcentaje = parseFloat(document.getElementById('porcentaje').value) || 0;
+            const resultado = (cantidad * porcentaje) / 100;
+            document.getElementById('resPorcentaje').textContent = resultado.toFixed(2);
+        }
+
+        // Ejercicio 9: Conversión de temperatura
+        function convertirTemperatura() {
+            const celsius = parseFloat(document.getElementById('celsius').value) || 0;
+            const fahrenheit = (celsius * 9/5) + 32;
+            document.getElementById('resFahr').textContent = fahrenheit.toFixed(1);
+        }
+
+        // Ejercicio 10: Operación combinada
+        function operacionCombinada() {
+            const a = parseFloat(document.getElementById('comb1').value) || 0;
+            const b = parseFloat(document.getElementById('comb2').value) || 0;
+            const c = parseFloat(document.getElementById('comb3').value) || 0;
+            const resultado = (a + b) * c;
+            document.getElementById('resComb').textContent = resultado;
+        }
+    </script>
+</body>
+</html>
